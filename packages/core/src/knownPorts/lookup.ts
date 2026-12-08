@@ -1,9 +1,9 @@
 import { readFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
 import path from "node:path";
-import type { KnownPortEntry } from "./parseIana.js";
+import { fileURLToPath } from "node:url";
 import type { PortmindConfig } from "../config.js";
 import type { PortEntry } from "../types.js";
+import type { KnownPortEntry } from "./parseIana.js";
 
 const packageRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const bundledCachePath = path.join(packageRoot, "data", "iana-cache.json");
@@ -17,7 +17,10 @@ interface CacheFile {
 }
 
 /** key: "tcp:5432" -> entry. Built once per scan, not per port. */
-export type KnownPortsIndex = Map<string, { name: string; description: string; source: "iana" | "custom" }>;
+export type KnownPortsIndex = Map<
+  string,
+  { name: string; description: string; source: "iana" | "custom" }
+>;
 
 /**
  * Builds a lookup index per `knownPorts.source`:

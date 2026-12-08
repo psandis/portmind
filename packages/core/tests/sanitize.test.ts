@@ -11,11 +11,15 @@ describe("sanitizeCmdline", () => {
   });
 
   it("redacts Bearer tokens", () => {
-    expect(sanitizeCmdline("curl -H Authorization:Bearer sk-abc123")).toContain("Bearer [REDACTED]");
+    expect(sanitizeCmdline("curl -H Authorization:Bearer sk-abc123")).toContain(
+      "Bearer [REDACTED]",
+    );
   });
 
   it("redacts SECRET/TOKEN/KEY environment-style assignments", () => {
-    expect(sanitizeCmdline("node server.js API_KEY=sk-live-abc123")).toBe("node server.js API_KEY=[REDACTED]");
+    expect(sanitizeCmdline("node server.js API_KEY=sk-live-abc123")).toBe(
+      "node server.js API_KEY=[REDACTED]",
+    );
   });
 
   it("leaves ordinary command lines untouched", () => {

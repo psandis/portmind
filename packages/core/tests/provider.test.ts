@@ -1,5 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
-import { createAnthropicProvider, createOpenAiProvider, AiProviderError } from "../src/ai/provider.js";
+import {
+  AiProviderError,
+  createAnthropicProvider,
+  createOpenAiProvider,
+} from "../src/ai/provider.js";
 
 function jsonResponse(body: unknown, ok = true, status = 200): Response {
   return {
@@ -12,9 +16,11 @@ function jsonResponse(body: unknown, ok = true, status = 200): Response {
 
 describe("createAnthropicProvider", () => {
   it("sends the documented Anthropic Messages API request shape", async () => {
-    const fetchMock = vi.fn().mockResolvedValue(
-      jsonResponse({ content: [{ type: "text", text: "This is postgres, a database." }] }),
-    );
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(
+        jsonResponse({ content: [{ type: "text", text: "This is postgres, a database." }] }),
+      );
     const provider = createAnthropicProvider(fetchMock);
 
     const result = await provider.explain({ port: 5432 }, "test-key", "claude-sonnet-4-6");
@@ -36,7 +42,9 @@ describe("createAnthropicProvider", () => {
   it("throws AiProviderError on a non-ok response", async () => {
     const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ error: "bad key" }, false, 401));
     const provider = createAnthropicProvider(fetchMock);
-    await expect(provider.explain({}, "bad-key", "claude-sonnet-4-6")).rejects.toThrow(AiProviderError);
+    await expect(provider.explain({}, "bad-key", "claude-sonnet-4-6")).rejects.toThrow(
+      AiProviderError,
+    );
   });
 
   it("throws AiProviderError when the response has no text content", async () => {
@@ -48,9 +56,9 @@ describe("createAnthropicProvider", () => {
 
 describe("createOpenAiProvider", () => {
   it("sends the documented OpenAI Chat Completions request shape", async () => {
-    const fetchMock = vi.fn().mockResolvedValue(
-      jsonResponse({ choices: [{ message: { content: "This is mysql." } }] }),
-    );
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(jsonResponse({ choices: [{ message: { content: "This is mysql." } }] }));
     const provider = createOpenAiProvider(fetchMock);
 
     const result = await provider.explain({ port: 3306 }, "test-key", "gpt-4o");

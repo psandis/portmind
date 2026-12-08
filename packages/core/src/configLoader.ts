@@ -93,8 +93,10 @@ function mergeConfig(base: PortmindConfig, raw: Record<string, unknown>): Portmi
         : base.scan.sshHosts,
     },
     knownPorts: {
-      source: (knownPorts.source as PortmindConfig["knownPorts"]["source"]) ?? base.knownPorts.source,
-      customDbPath: (knownPorts.custom_db_path as string | null | undefined) ?? base.knownPorts.customDbPath,
+      source:
+        (knownPorts.source as PortmindConfig["knownPorts"]["source"]) ?? base.knownPorts.source,
+      customDbPath:
+        (knownPorts.custom_db_path as string | null | undefined) ?? base.knownPorts.customDbPath,
       refreshDays: numberOr(knownPorts.refresh_days, base.knownPorts.refreshDays),
     },
     history: {
@@ -103,20 +105,30 @@ function mergeConfig(base: PortmindConfig, raw: Record<string, unknown>): Portmi
       retentionDays: numberOr(history.retention_days, base.history.retentionDays),
     },
     riskRules: {
-      flagBoundAllInterfaces: boolOr(riskRules.flag_bound_all_interfaces, base.riskRules.flagBoundAllInterfaces),
+      flagBoundAllInterfaces: boolOr(
+        riskRules.flag_bound_all_interfaces,
+        base.riskRules.flagBoundAllInterfaces,
+      ),
       flagUnsignedBinary: boolOr(riskRules.flag_unsigned_binary, base.riskRules.flagUnsignedBinary),
-      flagNoKnownService: boolOr(riskRules.flag_no_known_service, base.riskRules.flagNoKnownService),
+      flagNoKnownService: boolOr(
+        riskRules.flag_no_known_service,
+        base.riskRules.flagNoKnownService,
+      ),
     },
     ai: {
       enabled: boolOr(ai.enabled, base.ai.enabled),
       provider: (ai.provider as PortmindConfig["ai"]["provider"]) ?? base.ai.provider,
       model: stringOr(ai.model, base.ai.model),
       trigger: "manual",
-      fieldsSent: Array.isArray(ai.fields_sent) ? (ai.fields_sent as PortmindConfig["ai"]["fieldsSent"]) : base.ai.fieldsSent,
+      fieldsSent: Array.isArray(ai.fields_sent)
+        ? (ai.fields_sent as PortmindConfig["ai"]["fieldsSent"])
+        : base.ai.fieldsSent,
       cmdlineSanitization: boolOr(ai.cmdline_sanitization, base.ai.cmdlineSanitization),
     },
     output: {
-      defaultFormat: (output.default_format as PortmindConfig["output"]["defaultFormat"]) ?? base.output.defaultFormat,
+      defaultFormat:
+        (output.default_format as PortmindConfig["output"]["defaultFormat"]) ??
+        base.output.defaultFormat,
       color: (output.color as PortmindConfig["output"]["color"]) ?? base.output.color,
     },
     logging: {

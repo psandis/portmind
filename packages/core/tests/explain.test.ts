@@ -1,11 +1,11 @@
-import { describe, expect, it, afterEach } from "vitest";
 import { mkdtempSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { explainPort } from "../src/ai/explain.js";
+import { afterEach, describe, expect, it } from "vitest";
 import { AiExplanationCache } from "../src/ai/cache.js";
-import { ConfigError } from "../src/configLoader.js";
+import { explainPort } from "../src/ai/explain.js";
 import { DEFAULT_CONFIG } from "../src/config.js";
+import { ConfigError } from "../src/configLoader.js";
 import type { PortEntry } from "../src/types.js";
 
 function makeEntry(overrides: Partial<PortEntry> = {}): PortEntry {
@@ -46,7 +46,10 @@ describe("explainPort", () => {
   });
 
   it("throws ConfigError when provider is none", async () => {
-    const config = { ...DEFAULT_CONFIG, ai: { ...DEFAULT_CONFIG.ai, enabled: true, provider: "none" as const } };
+    const config = {
+      ...DEFAULT_CONFIG,
+      ai: { ...DEFAULT_CONFIG.ai, enabled: true, provider: "none" as const },
+    };
     await expect(explainPort(makeEntry(), config)).rejects.toThrow(ConfigError);
   });
 
@@ -57,7 +60,9 @@ describe("explainPort", () => {
       ai: { ...DEFAULT_CONFIG.ai, enabled: true, provider: "anthropic" as const },
       history: { ...DEFAULT_CONFIG.history, dbPath },
     };
-    await expect(explainPort(makeEntry(), config, { env: {} })).rejects.toThrow(/ANTHROPIC_API_KEY/);
+    await expect(explainPort(makeEntry(), config, { env: {} })).rejects.toThrow(
+      /ANTHROPIC_API_KEY/,
+    );
   });
 
   it("returns a cached explanation without calling fetch", async () => {

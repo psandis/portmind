@@ -4,7 +4,13 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.3.3] - 2026-12-08
+
+### Changed
+- Updated dependencies to their latest versions: better-sqlite3 13.0.3 to 13.2.0, commander 15.0.0 to 15.1.0, yaml 2.9.0 to 2.9.1, @types/node 26.4.1 to 26.6.11, vite 8.2.2 to 8.4.2, vitest 5.0.0 to 5.1.2. `pnpm audit` reports no known vulnerabilities (was 17).
+- Default AI model is now `claude-sonnet-5-5` (was `claude-sonnet-4-6`), also in `portmind.config.example.yaml` and the README.
+- `@biomejs/biome` 2.6.10 is now a dev dependency, `biome.json` is in the Biome 2 format and checks `packages/*/src` and `packages/*/tests`. Before this `pnpm lint` could not run because Biome was not installed. Formatting of the sources was fixed by Biome, no behavior changed.
+- `onlyBuiltDependencies` in the root `package.json` stops pnpm 9 from compiling better-sqlite3, which ships prebuilt binaries.
 
 ## [0.3.2] - 2026-09-06
 

@@ -25,14 +25,18 @@ describe("parseIanaCsv", () => {
   });
 
   it("skips rows with no service name", () => {
-    const csv = ["Service Name,Port Number,Transport Protocol,Description", ",9999,tcp,Some description"].join(
-      "\n",
-    );
+    const csv = [
+      "Service Name,Port Number,Transport Protocol,Description",
+      ",9999,tcp,Some description",
+    ].join("\n");
     expect(parseIanaCsv(csv)).toEqual([]);
   });
 
   it("skips sctp and other non-tcp/udp transports", () => {
-    const csv = ["Service Name,Port Number,Transport Protocol,Description", "http,80,sctp,HTTP"].join("\n");
+    const csv = [
+      "Service Name,Port Number,Transport Protocol,Description",
+      "http,80,sctp,HTTP",
+    ].join("\n");
     expect(parseIanaCsv(csv)).toEqual([]);
   });
 

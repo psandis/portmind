@@ -77,7 +77,7 @@ export const DEFAULT_CONFIG: PortmindConfig = {
   ai: {
     enabled: false,
     provider: "anthropic",
-    model: "claude-sonnet-4-6",
+    model: "claude-sonnet-5-5",
     trigger: "manual",
     fieldsSent: ["process_name", "cmdline", "port", "protocol", "docker_image"],
     cmdlineSanitization: true,

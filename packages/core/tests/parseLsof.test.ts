@@ -21,7 +21,9 @@ describe("parseLsofFieldOutput", () => {
   it("parses bracketed IPv6 bind addresses", () => {
     const output = "p1758\ncpostgres\nf7\nn[::1]:5432\n";
     const result = parseLsofFieldOutput(output);
-    expect(result).toEqual([{ pid: 1758, processName: "postgres", bindAddress: "::1", port: 5432 }]);
+    expect(result).toEqual([
+      { pid: 1758, processName: "postgres", bindAddress: "::1", port: 5432 },
+    ]);
   });
 
   it("skips unbound sockets with no real port (UDP wildcard)", () => {

@@ -26,7 +26,10 @@ export async function enrichProcesses(
     return { details: new Map(), cwds: new Map() };
   }
 
-  const [details, cwds] = await Promise.all([fetchProcessDetails(uniquePids), fetchCwds(uniquePids)]);
+  const [details, cwds] = await Promise.all([
+    fetchProcessDetails(uniquePids),
+    fetchCwds(uniquePids),
+  ]);
   return { details, cwds };
 }
 

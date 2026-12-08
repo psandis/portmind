@@ -22,7 +22,10 @@ export function renderTable(entries: PortEntry[]): string {
   );
 
   const formatRow = (cells: string[]) =>
-    cells.map((cell, i) => cell.padEnd(widths[i] ?? 0)).join("  ").trimEnd();
+    cells
+      .map((cell, i) => cell.padEnd(widths[i] ?? 0))
+      .join("  ")
+      .trimEnd();
 
   return [formatRow([...COLUMNS]), ...rows.map(formatRow)].join("\n");
 }

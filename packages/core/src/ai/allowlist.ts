@@ -1,5 +1,5 @@
-import type { PortEntry } from "../types.js";
 import type { AiField } from "../config.js";
+import type { PortEntry } from "../types.js";
 import { sanitizeCmdline } from "./sanitize.js";
 
 /**

@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
 import type { PortEntry } from "portmind-core";
+import { describe, expect, it } from "vitest";
 import { renderTable } from "../src/renderTable.js";
 
 function makeEntry(overrides: Partial<PortEntry> = {}): PortEntry {
@@ -36,13 +36,19 @@ describe("renderTable", () => {
   });
 
   it("flags unusual entries as NO instead of yes", () => {
-    const output = renderTable([makeEntry({ history: { usual: false, observationCount: 1, firstSeen: null, usualOccupant: "node" } })]);
+    const output = renderTable([
+      makeEntry({
+        history: { usual: false, observationCount: 1, firstSeen: null, usualOccupant: "node" },
+      }),
+    ]);
     expect(output).toContain("NO");
   });
 
   it("shows the docker container name when present", () => {
     const output = renderTable([
-      makeEntry({ docker: { containerId: "abc123", containerName: "pg-container", image: "postgres:16" } }),
+      makeEntry({
+        docker: { containerId: "abc123", containerName: "pg-container", image: "postgres:16" },
+      }),
     ]);
     expect(output).toContain("pg-container");
   });

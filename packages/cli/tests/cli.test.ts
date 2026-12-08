@@ -1,7 +1,7 @@
-import { describe, expect, it } from "vitest";
 import { execFileSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
 
 const cliEntry = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "dist", "index.js");
 
@@ -22,6 +22,8 @@ describe("portmind list (real scan, end to end)", () => {
   });
 
   it("rejects a malformed --range", () => {
-    expect(() => execFileSync("node", [cliEntry, "list", "--range", "bogus"], { stdio: "pipe" })).toThrow();
+    expect(() =>
+      execFileSync("node", [cliEntry, "list", "--range", "bogus"], { stdio: "pipe" }),
+    ).toThrow();
   });
 });

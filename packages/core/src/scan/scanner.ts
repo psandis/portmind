@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { parseLsofFieldOutput, type RawListeningSocket } from "./parseLsof.js";
 import type { PortEntry } from "../types.js";
+import { parseLsofFieldOutput, type RawListeningSocket } from "./parseLsof.js";
 
 const execFileAsync = promisify(execFile);
 
@@ -23,11 +23,13 @@ export async function scanLocalPorts(options: ScanOptions): Promise<PortEntry[]>
   const sockets: (RawListeningSocket & { protocol: "tcp" | "udp" })[] = [];
 
   const tcp = await runLsof(["-iTCP", "-sTCP:LISTEN", "-P", "-n", "-F", "pcn"]);
-  if (tcp) sockets.push(...parseLsofFieldOutput(tcp).map((s) => ({ ...s, protocol: "tcp" as const })));
+  if (tcp)
+    sockets.push(...parseLsofFieldOutput(tcp).map((s) => ({ ...s, protocol: "tcp" as const })));
 
   if (options.includeUdp) {
     const udp = await runLsof(["-iUDP", "-P", "-n", "-F", "pcn"]);
-    if (udp) sockets.push(...parseLsofFieldOutput(udp).map((s) => ({ ...s, protocol: "udp" as const })));
+    if (udp)
+      sockets.push(...parseLsofFieldOutput(udp).map((s) => ({ ...s, protocol: "udp" as const })));
   }
 
   return dedupeSockets(sockets).map((socket) => toPortEntry(socket));

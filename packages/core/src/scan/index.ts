@@ -1,8 +1,12 @@
-import { scanLocalPorts, type ScanOptions } from "./scanner.js";
-import { enrichProcesses, applyEnrichment } from "./enrichProcess.js";
-import { buildKnownPortsIndex, applyKnownPorts, type KnownPortsConfig } from "../knownPorts/lookup.js";
 import { DEFAULT_CONFIG } from "../config.js";
+import {
+  applyKnownPorts,
+  buildKnownPortsIndex,
+  type KnownPortsConfig,
+} from "../knownPorts/lookup.js";
 import type { PortEntry } from "../types.js";
+import { applyEnrichment, enrichProcesses } from "./enrichProcess.js";
+import { type ScanOptions, scanLocalPorts } from "./scanner.js";
 
 export type { ScanOptions } from "./scanner.js";
 

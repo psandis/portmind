@@ -1,8 +1,8 @@
-import { describe, expect, it, afterEach } from "vitest";
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { buildKnownPortsIndex, applyKnownPorts } from "../src/knownPorts/lookup.js";
+import { afterEach, describe, expect, it } from "vitest";
+import { applyKnownPorts, buildKnownPortsIndex } from "../src/knownPorts/lookup.js";
 import type { PortEntry } from "../src/types.js";
 
 function makeEntry(overrides: Partial<PortEntry> = {}): PortEntry {
@@ -33,14 +33,22 @@ afterEach(() => {
 
 describe("buildKnownPortsIndex + applyKnownPorts", () => {
   it("finds bundled IANA entries for a real registered port", async () => {
-    const index = await buildKnownPortsIndex({ source: "iana", customDbPath: null, refreshDays: 30 });
+    const index = await buildKnownPortsIndex({
+      source: "iana",
+      customDbPath: null,
+      refreshDays: 30,
+    });
     const [entry] = applyKnownPorts([makeEntry({ port: 5432, protocol: "tcp" })], index);
     expect(entry?.knownService?.name).toBe("postgresql");
     expect(entry?.knownService?.source).toBe("iana");
   });
 
   it("leaves knownService null for a port with no match", async () => {
-    const index = await buildKnownPortsIndex({ source: "iana", customDbPath: null, refreshDays: 30 });
+    const index = await buildKnownPortsIndex({
+      source: "iana",
+      customDbPath: null,
+      refreshDays: 30,
+    });
     const [entry] = applyKnownPorts([makeEntry({ port: 39482, protocol: "tcp" })], index);
     expect(entry?.knownService).toBeNull();
   });
@@ -50,10 +58,21 @@ describe("buildKnownPortsIndex + applyKnownPorts", () => {
     const customPath = path.join(tmpDir, "custom-ports.json");
     writeFileSync(
       customPath,
-      JSON.stringify([{ port: 7000, protocol: "tcp", service_name: "billing", description: "Internal billing service" }]),
+      JSON.stringify([
+        {
+          port: 7000,
+          protocol: "tcp",
+          service_name: "billing",
+          description: "Internal billing service",
+        },
+      ]),
     );
 
-    const index = await buildKnownPortsIndex({ source: "custom", customDbPath: customPath, refreshDays: 30 });
+    const index = await buildKnownPortsIndex({
+      source: "custom",
+      customDbPath: customPath,
+      refreshDays: 30,
+    });
     const [entry] = applyKnownPorts([makeEntry({ port: 7000, protocol: "tcp" })], index);
     expect(entry?.knownService).toEqual({
       name: "billing",
@@ -67,10 +86,16 @@ describe("buildKnownPortsIndex + applyKnownPorts", () => {
     const customPath = path.join(tmpDir, "custom-ports.json");
     writeFileSync(
       customPath,
-      JSON.stringify([{ port: 5432, protocol: "tcp", service_name: "custom-pg", description: "Overridden" }]),
+      JSON.stringify([
+        { port: 5432, protocol: "tcp", service_name: "custom-pg", description: "Overridden" },
+      ]),
     );
 
-    const index = await buildKnownPortsIndex({ source: "both", customDbPath: customPath, refreshDays: 30 });
+    const index = await buildKnownPortsIndex({
+      source: "both",
+      customDbPath: customPath,
+      refreshDays: 30,
+    });
     const [entry] = applyKnownPorts([makeEntry({ port: 5432, protocol: "tcp" })], index);
     expect(entry?.knownService?.source).toBe("custom");
     expect(entry?.knownService?.name).toBe("custom-pg");

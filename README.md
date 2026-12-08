@@ -139,7 +139,7 @@ risk_rules:
 ai:
   enabled: false                  # opt-in, off by default
   provider: anthropic             # anthropic | openai | none
-  model: claude-sonnet-4-6
+  model: claude-sonnet-5-5
   trigger: manual
   fields_sent:                    # explicit allowlist - nothing outside this list is ever sent
     - process_name

@@ -1,6 +1,6 @@
 {
   "name": "portmind-core",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "portmind core - scanning, enrichment, data model, config, history. No UI, no AI dependency.",
   "homepage": "https://github.com/psandis/portmind#readme",
   "bugs": "https://github.com/psandis/portmind/issues",
@@ -33,15 +33,15 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "better-sqlite3": "^13.0.3",
-    "yaml": "^2.9.0"
+    "better-sqlite3": "^13.2.0",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^9.6.0",
-    "@types/node": "^26.4.1",
+    "@types/node": "^26.6.11",
     "esbuild": "^0.28.2",
     "typescript": "^7.0.2",
-    "vite": "^8.2.2",
-    "vitest": "^5.0.0"
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   }
 }

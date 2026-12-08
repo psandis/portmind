@@ -1,9 +1,9 @@
-import { describe, expect, it, afterEach } from "vitest";
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { loadConfig, resolveConfigPaths, projectConfigPath } from "../src/configLoader.js";
+import { afterEach, describe, expect, it } from "vitest";
 import { DEFAULT_CONFIG } from "../src/config.js";
+import { loadConfig, projectConfigPath, resolveConfigPaths } from "../src/configLoader.js";
 
 let tmpDir: string | null = null;
 afterEach(() => {

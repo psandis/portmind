@@ -1,7 +1,7 @@
-import Database from "better-sqlite3";
 import { mkdirSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import Database from "better-sqlite3";
 
 /** Expands a leading ~ to the user's home directory, same convention as the rest of the config. */
 function expandHome(filePath: string): string {
