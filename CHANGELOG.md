@@ -4,6 +4,48 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.4.0] - 2026-12-28
+
+### Added
+- Claude Code, Gemini, Grok, Ollama and any service with the same interface as OpenAI, besides Claude and OpenAI.
+- `portmind ai` shows the services and what each needs. `portmind ai use`, `key`, `add` and `off` choose a service, save its key, add a service and turn AI off.
+- `portmind explain <port> --ai <service[/model]>` for one question.
+- `portmind explain` tells which AI is asked and where the data goes.
+- `portmind free <port>` shows what is on a port, asks, and stops the process or the Docker container.
+- `portmind history <port>` shows what has been on a port.
+- Docker containers: the name and the image of the container behind a port.
+- USUAL tells when something else than usual is on a port. It is `-` until something has been on the port on three days.
+- ACCESS tells which ports other computers can reach, and `portmind list --exposed` shows only them.
+
+### Changed
+- `ai.model` is empty by default: each service has its usual model. `ai.provider` is `claude` by default, and `anthropic` still works.
+- Room for the answer of Claude is 2000 tokens instead of 300, so that thinking does not use it all.
+- Explanations are remembered by the model and everything that was sent, not only by process name and port. Two projects on the same port no longer get the same explanation. Earlier explanations are not used.
+- The registered service of a port is shown only when the process looks like it. Before this `rapportd` was shown as "Xserve RAID".
+- In JSON, `exposed` and `note` are new, `knownService` has `matchesProcess`, and `riskFlags` is gone.
+- One package, `portmind-cli`, instead of three. `portmind-core` and `portmind-web` are part of it and get no new versions.
+- README rewritten.
+
+### Removed
+- Config keys that had no effect: `scan.interval_seconds`, `scan.ssh_hosts`, `known_ports.refresh_days`, `risk_rules`, `ai.trigger`, `ai.cmdline_sanitization`, `output` and `logging`.
+
+### Security
+- The web dashboard shows process names, command lines and paths as plain text. Before this they were inserted as HTML, so a process or a folder with a crafted name could run a script on the page. A Content-Security-Policy now also allows only the page's own script.
+- The dashboard server answers only requests addressed to this computer and sent by the dashboard itself. Before this a web page open in the same browser could read the list of ports and command lines (DNS rebinding) or start an AI explanation.
+- `POST /api/explain` accepts only JSON of a scanned port, at most 256 kB.
+- Command lines are redacted for AI also when the name is in lowercase (`db_password=...`) and when a password is in an address (`postgres://user:password@host`).
+- `ai.services` in the `.portmind.yaml` of a project is ignored, so that a project cannot decide where keys are sent.
+- A misspelled `ai.provider` is a config error. Before this the data was sent to OpenAI.
+
+### Fixed
+- `portmind web` says that the port is in use and exits with code `1`. Before this it said that the dashboard was running and then crashed.
+- The explanation cache is closed after each question.
+- `~` works in `known_ports.custom_db_path`.
+- A missing `lsof` is an error. Before this the list was empty.
+- UDP connections to other computers are not listed as listening ports.
+- `portmind explain 30x` is an invalid port. Before this it meant port 30.
+- The dashboard shows the error when a scan fails.
+
 ## [0.3.3] - 2026-12-08
 
 ### Changed

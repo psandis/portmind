@@ -1,17 +1,22 @@
 {
-  "name": "portmind-monorepo",
-  "version": "0.3.3",
-  "description": "Local-first CLI + web dashboard that scans listening ports, enriches them with process/Docker/IANA detail, and remembers what normally runs where.",
+  "name": "portmind-cli",
+  "version": "0.4.0",
+  "description": "Shows what is listening on the ports of your computer: the process, its command line and folder, in the terminal or a local web page, and explains it with the AI of your choice.",
   "keywords": [
     "cli",
     "port",
     "port-scanner",
     "lsof",
-    "docker",
     "devtools",
     "dev-server",
     "port-conflict",
-    "eaddrinuse"
+    "eaddrinuse",
+    "ai",
+    "llm",
+    "claude",
+    "openai",
+    "gemini",
+    "ollama"
   ],
   "homepage": "https://github.com/psandis/portmind#readme",
   "bugs": "https://github.com/psandis/portmind/issues",
@@ -21,22 +26,42 @@
   },
   "license": "MIT",
   "author": "Petri Sandholm",
+  "type": "module",
   "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "portmind": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "data",
+    "static",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && vitest run",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "prepublishOnly": "pnpm lint && pnpm test"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "commander": "^15.1.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
   "pnpm": {
     "onlyBuiltDependencies": [
       "esbuild"
     ]
-  },
-  "engines": {
-    "node": ">=22"
-  },
-  "scripts": {
-    "build": "pnpm -r build",
-    "test": "pnpm -r test",
-    "lint": "biome check .",
-    "format": "biome format --write ."
-  },
-  "devDependencies": {
-    "@biomejs/biome": "^2.6.10"
   }
 }

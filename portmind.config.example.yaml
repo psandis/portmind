@@ -1,51 +1,33 @@
-# Copy this file to one of the two real config locations to change portmind's behavior:
-#   ~/.portmind/config.yaml   (user-wide)
-#   ./.portmind.yaml          (this project only, overrides the user config)
-# Both are optional - portmind runs fine with neither present, using the
-# defaults shown below. Only the keys you actually want to change need to
-# be in your copy; anything you omit falls back to the default.
+# Copy the keys that you want to change to one of these files:
+#   ~/.portmind/config.yaml   for you
+#   ./.portmind.yaml          for one project, comes first
+# The values here are the defaults.
 
 scan:
-  interval_seconds: 5
   include_udp: true
   docker: true
-  ssh_hosts: []
-    # - name: prod-api
-    #   host: prod-api.example.com
-    #   user: deploy
 
 known_ports:
-  source: iana              # iana | custom | both
-  custom_db_path: null      # path to a JSON file: [{port, protocol, service_name, description}, ...]
-  refresh_days: 30
+  source: iana                    # iana | custom | both
+  custom_db_path: null            # a JSON file: [{port, protocol, service_name, description}, ...]
 
 history:
   enabled: true
   db_path: ~/.portmind/portmind.db
   retention_days: 180
 
-risk_rules:
-  flag_bound_all_interfaces: true
-  flag_unsigned_binary: true     # macOS only, no-op elsewhere
-  flag_no_known_service: true
-
-ai:
-  enabled: false                  # opt-in, off by default - must be explicitly turned on
-  provider: anthropic             # anthropic | openai | none
-  model: claude-sonnet-5-5
-  trigger: manual                 # manual only in v1
-  fields_sent:                    # explicit allowlist - nothing outside this list is ever sent
+ai:                               # easiest with: portmind ai use <service>
+  enabled: false
+  provider: claude                # claude-code | claude | openai | gemini | grok | ollama | your own | none
+  model: null                     # null: the usual model of the service
+  services: {}                    # your own, only in ~/.portmind/config.yaml:
+    # my-service:
+    #   url: https://api.example.com/v1
+    #   model: name-of-the-model
+    #   key_variable: MY_SERVICE_API_KEY
+  fields_sent:                    # nothing else is ever sent
     - process_name
     - cmdline
     - port
     - protocol
     - docker_image
-  cmdline_sanitization: true
-
-output:
-  default_format: table           # table | json
-  color: auto                     # auto | always | never
-
-logging:
-  level: info                     # debug | info | warn | error
-  audit_log: false
